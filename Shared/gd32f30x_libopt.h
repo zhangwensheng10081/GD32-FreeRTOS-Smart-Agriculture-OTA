@@ -1,0 +1,13 @@
+#pragma once
+#include "gd32f30x_rcu.h"
+#include "gd32f30x_gpio.h"
+#include "gd32f30x_misc.h"
+#include "gd32f30x_usart.h"
+#include "gd32f30x_spi.h"
+#include "gd32f30x_fmc.h"
+#include "gd32f30x_fwdgt.h"
+#include "gd32f30x_dma.h"
+#include "gd32f30x_exti.h"
+#include "gd32f30x_adc.h"
+#include "gd32f30x_timer.h"
+#include "gd32f30x_pmu.h"

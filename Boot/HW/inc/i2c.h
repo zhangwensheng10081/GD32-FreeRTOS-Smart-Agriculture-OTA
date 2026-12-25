@@ -1,0 +1,22 @@
+#ifndef __IIC_H
+#define __IIC_H
+
+#include "stdint.h"
+
+#define READ_SDA        gpio_input_bit_get(GPIOB, GPIO_PIN_7)
+#define IIC_SDA_OUT(x)  gpio_bit_write(GPIOB, GPIO_PIN_7, (bit_status)x)
+
+#define	IIC_SCL_H    gpio_bit_set(GPIOB, GPIO_PIN_6)
+#define	IIC_SDA_H    gpio_bit_set(GPIOB, GPIO_PIN_7)
+
+#define	IIC_SCL_L    gpio_bit_reset(GPIOB, GPIO_PIN_6)
+#define	IIC_SDA_L    gpio_bit_reset(GPIOB, GPIO_PIN_7)
+
+void IIC_Init(void);
+void IIC_Start(void);
+void IIC_Stop(void);
+uint8_t IIC_Wait_Ack(int16_t);
+void IIC_Send_Byte(uint8_t);
+uint8_t IIC_Read_Byte(uint8_t);
+
+#endif

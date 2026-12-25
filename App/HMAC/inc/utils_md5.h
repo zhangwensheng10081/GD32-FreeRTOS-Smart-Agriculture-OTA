@@ -1,0 +1,34 @@
+#ifndef UTILS_MD5_H_
+#define UTILS_MD5_H_
+
+#include "stdio.h"
+#include "stdint.h"
+#include "stdlib.h"
+#include "string.h"
+
+typedef struct {
+    uint32_t total[2];
+    uint32_t state[4];
+    unsigned char buffer[64];
+} iot_md5_context;
+
+void utils_md5_init(iot_md5_context *ctx);
+
+void utils_md5_free(iot_md5_context *ctx);
+
+void utils_md5_clone(iot_md5_context *dst,
+                     const iot_md5_context *src);
+
+void utils_md5_starts(iot_md5_context *ctx);
+
+void utils_md5_update(iot_md5_context *ctx, const unsigned char *input, size_t ilen);
+
+void utils_md5_finish(iot_md5_context *ctx, unsigned char output[16]);
+
+void utils_md5_process(iot_md5_context *ctx, const unsigned char data[64]);
+
+void utils_md5(const unsigned char *input, size_t ilen, unsigned char output[16]);
+
+int8_t utils_hb2hex(uint8_t hb);
+
+#endif
